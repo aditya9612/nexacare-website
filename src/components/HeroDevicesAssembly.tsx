@@ -1,12 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-interface HeroDevicesAssemblyProps {
-  onOpenLightbox: () => void;
-}
-
 const REPEAT_INTERVAL_MS = 10000;
 
-export const HeroDevicesAssembly: React.FC<HeroDevicesAssemblyProps> = ({ onOpenLightbox }) => {
+export const HeroDevicesAssembly: React.FC = () => {
   const [cycle, setCycle] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
   const isVisibleRef = useRef(true);
@@ -54,16 +50,6 @@ export const HeroDevicesAssembly: React.FC<HeroDevicesAssemblyProps> = ({ onOpen
     <div
       ref={stageRef}
       className="devices-assembly-stage"
-      onClick={onOpenLightbox}
-      role="button"
-      tabIndex={0}
-      aria-label="NexaCare 360 AI across Laptop, Tablet, and Smartphone — click to enlarge"
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          onOpenLightbox();
-        }
-      }}
     >
       <div key={cycle} className="devices-assembly-inner">
         {/* Soft ambient bioluminescent floor glow directly beneath devices (no card/frame) */}

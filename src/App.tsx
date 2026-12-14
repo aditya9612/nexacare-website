@@ -1,19 +1,16 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Activity,
   ArrowRight,
-  BarChart3,
-  Bell,
-  Bot,
-  Brain,
   CheckCircle2,
   ChevronDown,
   Cloud,
   ExternalLink,
-  FileScan,
-  FileText,
   HeartHandshake,
+  Mail,
+  MapPin,
   Menu,
+  Phone,
   ShieldCheck,
   Sparkles,
   TrendingUp,
@@ -21,32 +18,19 @@ import {
   Zap,
 } from 'lucide-react';
 import './App.css';
-import {
-  AI_FEATURES,
-  CLINICAL_DEPARTMENTS,
-  HOSPITAL_ADVANTAGES,
-  PATIENT_JOURNEY_STEPS,
-  PATIENT_PLATFORM_PILLARS,
-} from './data/nexacareData';
+import { HOSPITAL_ADVANTAGES } from './data/nexacareData';
 import { CountUp, Reveal, SpotlightCard, TiltFrame } from './components/Effects';
 import { HeroMotionBackground } from './components/HeroMotionBackground';
 import { HeroDevicesAssembly } from './components/HeroDevicesAssembly';
 import { DashboardExplorer } from './components/DashboardExplorer';
+import { SectionShowcaseSlider } from './components/SectionShowcaseSlider';
 import { DemoModal, LightboxModal } from './components/Modals';
-
-const AI_ICON_MAP: Record<string, React.ReactNode> = {
-  assistant: <Bot size={22} />,
-  cds: <Brain size={22} />,
-  ocr: <FileScan size={22} />,
-  reports: <FileText size={22} />,
-  notifications: <Bell size={22} />,
-  analytics: <BarChart3 size={22} />,
-};
+import { WhatsAppChatbot } from './components/WhatsAppChatbot';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
 const SERVICE_NAV_ITEMS = [
-  { label: 'Dashboards', href: '#dashboards', note: 'Six role-based hospital workspaces' },
+  { label: 'Dashboards', href: '#dashboards', note: 'Seven role-based hospital & patient workspaces' },
   { label: 'AI Features', href: '#ai-features', note: 'Assistant, OCR & predictive BI' },
   { label: 'Patient Journey', href: '#journey', note: '7-step connected care workflow' },
   { label: 'Departments', href: '#departments', note: 'OT, PACS, lab & clinical units' },
@@ -292,7 +276,7 @@ export function App() {
 
               <div className="hero-cta-row">
                 <a href="#dashboards" className="btn-primary">
-                  Explore 6 Live Dashboards <ArrowRight size={18} />
+                  Explore 7 Live Dashboards <ArrowRight size={18} />
                 </a>
                 <a
                   href="https://nexacare360hms.netlify.app/login"
@@ -307,7 +291,7 @@ export function App() {
               <div className="hero-stats-row">
                 <div className="hero-stat-item">
                   <span className="hero-stat-num">
-                    <CountUp end={6} suffix=" Portals" />
+                    <CountUp end={7} suffix=" Portals" />
                   </span>
                   <span className="hero-stat-label">Role-Specific Dashboards</span>
                 </div>
@@ -354,15 +338,7 @@ export function App() {
               </div>
 
               <TiltFrame maxTilt={5} className="hero-visual-tilt">
-                <HeroDevicesAssembly
-                  onOpenLightbox={() =>
-                    openLightbox(
-                      '/images/devices-mockup.jpg',
-                      'NexaCare 360 AI Multi-Device Experience',
-                      'Seamless access across Desktop, Tablet, and Mobile for every hospital role'
-                    )
-                  }
-                />
+                <HeroDevicesAssembly />
               </TiltFrame>
             </Reveal>
           </div>
@@ -396,213 +372,8 @@ export function App() {
         {/* 6-DASHBOARD ROLE EXPLORER */}
         <DashboardExplorer onOpenLightbox={openLightbox} />
 
-        {/* AI-POWERED SMART FEATURES (DARK NEON SECTION) */}
-        <section id="ai-features" className="ai-section">
-          <div className="container">
-            <Reveal>
-              <div className="section-header-center">
-                <h2 className="section-title">
-                  AI-Powered <span className="gradient-text-light">Smart Features</span>
-                </h2>
-              </div>
-            </Reveal>
-
-            <div className="ai-layout-grid">
-              <Reveal direction="left">
-                <TiltFrame maxTilt={4}>
-                  <div
-                    className="ai-promo-frame"
-                    onClick={() =>
-                      openLightbox(
-                        '/images/promo-ai-features.jpg',
-                        'NexaCare 360° AI-Powered Smart Features',
-                        'AI Assistant, Clinical Decision Support, OCR, Automated Reports & Real-Time Analytics'
-                      )
-                    }
-                  >
-                    <img
-                      src="/images/promo-ai-features.jpg"
-                      alt="NexaCare 360 AI-Powered Smart Features Overview"
-                    />
-                  </div>
-                </TiltFrame>
-              </Reveal>
-
-              <div className="ai-cards-grid">
-                {AI_FEATURES.map((feat, i) => (
-                  <Reveal key={feat.id} delay={i * 75}>
-                    <SpotlightCard
-                      className="ai-feature-card"
-                      spotlightColor={`${feat.color}30`}
-                    >
-                      <div className="ai-card-top">
-                        <div
-                          className="ai-icon-box"
-                          style={{
-                            background: `${feat.color}22`,
-                            color: feat.color,
-                          }}
-                        >
-                          {AI_ICON_MAP[feat.id]}
-                        </div>
-                        <span className="ai-tag">{feat.tag}</span>
-                      </div>
-                      <h3>{feat.title}</h3>
-                      <p>{feat.description}</p>
-                    </SpotlightCard>
-                  </Reveal>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* COMPLETE 7-STEP PATIENT JOURNEY */}
-        <section id="journey" className="journey-section">
-          <div className="container">
-            <Reveal>
-              <div className="section-header-center">
-                <h2 className="section-title">
-                  Smart Care. <span className="gradient-text">Seamless Journey.</span>
-                </h2>
-              </div>
-            </Reveal>
-
-            <div className="journey-grid">
-              <div className="journey-steps-list">
-                {PATIENT_JOURNEY_STEPS.map((item, idx) => (
-                  <Reveal key={item.step} direction="left" delay={idx * 65}>
-                    <div className="journey-step-card">
-                      <div className="journey-num" style={{ background: item.color }}>
-                        {item.step}
-                      </div>
-                      <div>
-                        <h3>{item.title}</h3>
-                        <p>{item.description}</p>
-                      </div>
-                    </div>
-                  </Reveal>
-                ))}
-              </div>
-
-              <Reveal direction="right" delay={150}>
-                <TiltFrame maxTilt={4}>
-                  <div
-                    className="promo-poster-card"
-                    onClick={() =>
-                      openLightbox(
-                        '/images/promo-patient-journey.jpg',
-                        'Complete Patient Journey Management',
-                        '7-Stage Connected Care from Online Booking to Digital Patient Records'
-                      )
-                    }
-                  >
-                    <img
-                      src="/images/promo-patient-journey.jpg"
-                      alt="NexaCare AI 360 Complete Patient Journey"
-                    />
-                  </div>
-                </TiltFrame>
-              </Reveal>
-            </div>
-          </div>
-        </section>
-
-        {/* SPECIALIZED CLINICAL DEPARTMENTS & PATIENT CARE PLATFORM */}
-        <section id="departments" className="departments-section">
-          <div className="container">
-            <Reveal>
-              <div className="section-header-center">
-                <h2 className="section-title">
-                  Specialized <span className="gradient-text">Clinical Departments</span>
-                </h2>
-              </div>
-            </Reveal>
-
-            <div className="departments-layout">
-              <Reveal direction="left">
-                <TiltFrame maxTilt={4}>
-                  <div
-                    className="promo-poster-card"
-                    onClick={() =>
-                      openLightbox(
-                        '/images/promo-departments.jpg',
-                        'Specialized Clinical Departments',
-                        'Doctor & Nursing, OT Scheduling, Lab Automation, Radiology, PACS & EMR/EHR'
-                      )
-                    }
-                  >
-                    <img
-                      src="/images/promo-departments.jpg"
-                      alt="NexaCare 360 Specialized Clinical Departments"
-                    />
-                  </div>
-                </TiltFrame>
-              </Reveal>
-
-              <div className="departments-cards-grid">
-                {CLINICAL_DEPARTMENTS.map((dept, idx) => (
-                  <Reveal key={dept.num} delay={idx * 70}>
-                    <SpotlightCard
-                      className="dept-card"
-                      spotlightColor={`${dept.color}1e`}
-                    >
-                      <span className="dept-num-badge" style={{ background: dept.color }}>
-                        {dept.num}
-                      </span>
-                      <h3>{dept.title}</h3>
-                      <p>{dept.description}</p>
-                    </SpotlightCard>
-                  </Reveal>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ALL-IN-ONE PATIENT CARE PLATFORM */}
-        <section className="patient-care-section">
-          <div className="container">
-            <Reveal>
-              <div className="patient-care-block">
-                <div className="patient-care-grid">
-                  <div>
-                    <h3 className="section-title" style={{ fontSize: 'clamp(1.45rem, 2.2vw, 1.95rem)' }}>
-                      Complete Patient Care <span className="gradient-text">Management Platform</span>
-                    </h3>
-
-                    <div className="pillars-mini-grid">
-                      {PATIENT_PLATFORM_PILLARS.map((pillar) => (
-                        <div key={pillar.title} className="pillar-mini-card">
-                          <h4>{pillar.title}</h4>
-                          <p>{pillar.description}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <TiltFrame maxTilt={4}>
-                    <div
-                      className="promo-poster-card"
-                      onClick={() =>
-                        openLightbox(
-                          '/images/promo-patient-care.jpg',
-                          'AI-Powered Complete Patient Care Management Platform',
-                          'Patient History, Doctor Assignment, Video Counselling, Online Reports & Patient Portal'
-                        )
-                      }
-                    >
-                      <img
-                        src="/images/promo-patient-care.jpg"
-                        alt="NexaCare 360 AI Complete Patient Care Management Platform"
-                      />
-                    </div>
-                  </TiltFrame>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </section>
+        {/* UNIFIED 4-SECTION ANIMATED SLIDESHOW */}
+        <SectionShowcaseSlider onOpenLightbox={openLightbox} />
 
         {/* ADVANTAGES */}
         <section id="advantages" className="advantages-section">
@@ -732,14 +503,34 @@ export function App() {
                   </span>
                 </div>
               </div>
-              <p style={{ fontSize: '0.88rem', maxWidth: 320 }}>
-                AI-Powered Complete Hospital &amp; Patient Care Management Platform connecting every
-                clinical and operational department in real time.
-              </p>
+              <div style={{ maxWidth: 320 }}>
+                <h4 style={{ marginBottom: 10 }}>Contact</h4>
+                <ul>
+                  <li style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
+                    <MapPin size={16} style={{ flexShrink: 0, marginTop: 3, color: '#38bdf8' }} />
+                    <span>
+                      Office no 6, 2nd Floor Manogat Appt Near Muktangan, Sahakar nagar, Pune,
+                      Maharashtra-411009
+                    </span>
+                  </li>
+                  <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <Phone size={15} style={{ flexShrink: 0, color: '#38bdf8' }} />
+                    <a href="tel:+917776827177">+91 7776827177</a>
+                  </li>
+                  <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <Phone size={15} style={{ flexShrink: 0, color: '#38bdf8' }} />
+                    <a href="tel:+919172530151">+91 9172530151</a>
+                  </li>
+                  <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <Mail size={15} style={{ flexShrink: 0, color: '#38bdf8' }} />
+                    <a href="mailto:info@shekruweb.com">info@shekruweb.com</a>
+                  </li>
+                </ul>
+              </div>
             </div>
 
             <div>
-              <h4>6 Role Dashboards</h4>
+              <h4>7 Role Dashboards</h4>
               <ul>
                 <li><a href="#dashboards">Hospital Admin</a></li>
                 <li><a href="#dashboards">Doctor Workspace</a></li>
@@ -747,6 +538,7 @@ export function App() {
                 <li><a href="#dashboards">Pharmacy &amp; Inventory</a></li>
                 <li><a href="#dashboards">Laboratory Pipeline</a></li>
                 <li><a href="#dashboards">Accountant &amp; AI Finance</a></li>
+                <li><a href="#dashboards">Patient Portal</a></li>
               </ul>
             </div>
 
@@ -795,6 +587,7 @@ export function App() {
       {/* MODALS */}
       <LightboxModal image={lightbox} onClose={() => setLightbox(null)} />
       <DemoModal isOpen={demoOpen} onClose={() => setDemoOpen(false)} />
+      <WhatsAppChatbot />
     </div>
   );
 }

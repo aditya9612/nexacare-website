@@ -193,6 +193,35 @@ export const DASHBOARD_ROLES: DashboardRole[] = [
       'Unify OPD, IPD, Pharmacy, and Lab billing in one auditable ledger',
     ],
   },
+  {
+    id: 'patient',
+    name: 'Patient Portal Dashboard',
+    shortName: 'Patient Portal',
+    tagline: 'Self-Service Health Hub for Appointments, Lab Reports, Prescriptions & Billing',
+    description:
+      'Give every patient a secure, unified portal to manage appointments, download lab reports and discharge summaries, track prescriptions, view billing & payments, and update personal health profiles.',
+    accent: '#2563eb',
+    badgeText: 'Patient Self-Service',
+    primaryImage: '/images/dashboard-patient.jpg',
+    metrics: [
+      { label: 'Medical Records', value: '24/7 Access', note: 'Lab Reports, Prescriptions & Discharge Summary' },
+      { label: 'Appointments & Billing', value: 'One-Tap', note: 'Book visits, view invoices & online payments' },
+      { label: 'Health Profile', value: 'Multi-Lang', note: 'Personal info, blood group & instant alerts' },
+    ],
+    modules: [
+      'My Appointments & Scheduling',
+      'Medical & Health Summary',
+      'Lab Reports & Prescriptions',
+      'Billing & Online Payments',
+      'Documents & Discharge Summary',
+      'Profile & Real-Time Notifications',
+    ],
+    advantages: [
+      'Empower patients with instant digital access to lab reports and prescriptions',
+      'Reduce front-desk phone calls with self-service appointment and billing views',
+      'Keep patient demographics, blood group, and contact details always up to date',
+    ],
+  },
 ];
 
 export const AI_FEATURES = [

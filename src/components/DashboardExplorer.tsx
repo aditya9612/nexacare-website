@@ -7,8 +7,10 @@ import {
   FlaskConical,
   Calculator,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Maximize2,
-  Sparkles,
+  UserCheck,
 } from 'lucide-react';
 import { DASHBOARD_ROLES, type DashboardRole } from '../data/nexacareData';
 import { Reveal, SpotlightCard } from './Effects';
@@ -29,7 +31,7 @@ interface DashboardLayer {
   accent: string;
 }
 
-const SLIDE_INTERVAL_MS = 5500;
+const SLIDE_INTERVAL_MS = 3000;
 
 const ROLE_ICONS: Record<string, React.ReactNode> = {
   admin: <Building2 size={18} />,
@@ -38,6 +40,7 @@ const ROLE_ICONS: Record<string, React.ReactNode> = {
   pharmacy: <Pill size={18} />,
   laboratory: <FlaskConical size={18} />,
   accountant: <Calculator size={18} />,
+  patient: <UserCheck size={18} />,
 };
 
 export const DashboardExplorer: React.FC<DashboardExplorerProps> = ({ onOpenLightbox }) => {
@@ -211,7 +214,7 @@ export const DashboardExplorer: React.FC<DashboardExplorerProps> = ({ onOpenLigh
         <Reveal>
           <div className="section-header-center">
             <h2 className="section-title">
-              One Unified Platform. <span className="gradient-text">Six Specialized Dashboards.</span>
+              One Unified Platform. <span className="gradient-text">Seven Specialized Dashboards.</span>
             </h2>
           </div>
         </Reveal>
@@ -276,31 +279,12 @@ export const DashboardExplorer: React.FC<DashboardExplorerProps> = ({ onOpenLigh
                 key={`${activeRole.id}-${slideDir}`}
                 className={`dashboard-info-col info-slide-${slideDir}`}
               >
-                <div
-                  className="role-badge motion-stagger"
-                  style={{
-                    '--stagger': '40ms',
-                    background: `${activeRole.accent}18`,
-                    color: activeRole.accent,
-                    borderColor: `${activeRole.accent}40`,
-                  } as React.CSSProperties}
-                >
-                  <Sparkles size={14} />
-                  {activeRole.badgeText}
-                </div>
-
                 <h3
                   className="dashboard-role-title motion-stagger"
-                  style={{ '--stagger': '90ms' } as React.CSSProperties}
+                  style={{ '--stagger': '60ms' } as React.CSSProperties}
                 >
                   {activeRole.name}
                 </h3>
-                <p
-                  className="dashboard-role-tagline motion-stagger"
-                  style={{ '--stagger': '140ms', color: activeRole.accent } as React.CSSProperties}
-                >
-                  {activeRole.tagline}
-                </p>
 
                 {/* 3 Key Metrics */}
                 <div className="dashboard-metrics-grid">
@@ -339,24 +323,52 @@ export const DashboardExplorer: React.FC<DashboardExplorerProps> = ({ onOpenLigh
                 </div>
               </div>
 
-              {/* Right Column: All Dashboard Images Stacked in Interactive 3D Layers */}
+              {/* Right Column: Interactive 3D Photo Slider */}
               <div className="dashboard-preview-col">
-                <div className="layers-3d-deck" aria-label="3D Layered Dashboard Showcase">
+                <div className="layers-3d-deck photo-slider-deck" aria-label="3D Photo Slider Dashboard Showcase">
+                  <button
+                    type="button"
+                    className="photo-slider-arrow photo-slider-prev"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      goPrev();
+                    }}
+                    aria-label="Previous dashboard slide"
+                  >
+                    <ChevronLeft size={18} />
+                  </button>
+
                   <div className="layers-3d-stage">
                     {allLayers.map((layer, idx) => {
-                      const offset = (idx - frontLayerIndex + allLayers.length) % allLayers.length;
-                      const isFront = offset === 0;
+                      const total = allLayers.length;
+                      let signedOffset = idx - frontLayerIndex;
+                      if (signedOffset > total / 2) signedOffset -= total;
+                      if (signedOffset < -total / 2) signedOffset += total;
+
+                      const absOffset = Math.abs(signedOffset);
+                      const isFront = signedOffset === 0;
+                      const posClass = isFront
+                        ? 'is-front'
+                        : signedOffset === -1
+                          ? 'is-prev'
+                          : signedOffset === 1
+                            ? 'is-next'
+                            : signedOffset < 0
+                              ? 'is-far-prev'
+                              : 'is-far-next';
 
                       return (
                         <div
                           key={layer.key}
-                          className={`layer-3d-card ${isFront ? 'is-front' : 'is-behind'}`}
+                          className={`layer-3d-card ${posClass}`}
                           style={
                             {
-                              '--layer-offset': offset,
+                              '--layer-offset': absOffset,
+                              '--signed-offset': signedOffset,
                               '--layer-accent': layer.accent,
-                              zIndex: allLayers.length - offset,
-                              opacity: isFront ? 1 : Math.max(0.68, 1 - offset * 0.045),
+                              zIndex: 20 - absOffset,
+                              opacity: isFront ? 1 : absOffset === 1 ? 0.78 : 0,
+                              pointerEvents: absOffset <= 1 ? 'auto' : 'none',
                             } as React.CSSProperties
                           }
                           onClick={() => {
@@ -367,11 +379,11 @@ export const DashboardExplorer: React.FC<DashboardExplorerProps> = ({ onOpenLigh
                             }
                           }}
                           role="button"
-                          tabIndex={0}
+                          tabIndex={absOffset <= 1 ? 0 : -1}
                           aria-label={
                             isFront
                               ? `Inspect ${layer.title} in fullscreen`
-                              : `Bring ${layer.title} to front`
+                              : `Slide to ${layer.title}`
                           }
                           onKeyDown={(e) => {
                             if (e.key === 'Enter' || e.key === ' ') {
@@ -431,6 +443,35 @@ export const DashboardExplorer: React.FC<DashboardExplorerProps> = ({ onOpenLigh
                         </div>
                       );
                     })}
+                  </div>
+
+                  <button
+                    type="button"
+                    className="photo-slider-arrow photo-slider-next"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      goNext();
+                    }}
+                    aria-label="Next dashboard slide"
+                  >
+                    <ChevronRight size={18} />
+                  </button>
+
+                  <div className="photo-slider-dots" role="tablist" aria-label="Dashboard photo slides">
+                    {allLayers.map((layer, idx) => (
+                      <button
+                        key={layer.key}
+                        type="button"
+                        className={`photo-slider-dot ${idx === frontLayerIndex ? 'is-active' : ''}`}
+                        onClick={() => selectLayer(layer)}
+                        aria-label={`Show ${layer.title}`}
+                        style={
+                          idx === frontLayerIndex
+                            ? ({ background: layer.accent } as React.CSSProperties)
+                            : undefined
+                        }
+                      />
+                    ))}
                   </div>
                 </div>
               </div>
